@@ -1,20 +1,25 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { View, Button } from 'react-native';
+
+import { CarrinhoProvider } from './context/CarrinhoContext';
+import ProdutosScreen from './screens/ProdutosScreen';
+import CarrinhoScreen from './screens/CarrinhoScreen';
 
 export default function App() {
+  const [tela, setTela] = useState('produtos');
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <CarrinhoProvider>
+      <View style={{ flex: 1 }}>
+        
+        {tela === 'produtos' ? <ProdutosScreen /> : <CarrinhoScreen />}
+
+        <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+          <Button title="Produtos" onPress={() => setTela('produtos')} />
+          <Button title="Carrinho" onPress={() => setTela('carrinho')} />
+        </View>
+
+      </View>
+    </CarrinhoProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
